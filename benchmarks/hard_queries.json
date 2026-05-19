@@ -1,0 +1,108 @@
+{
+  "description": "12 hand-curated medical queries designed to stress-test the agent loop on its intended failure modes. Each task names a failure_mode and the agent action expected to help. Used by med_review_agent.ab_eval to compare baseline (Layer 1+2) vs agent (Layer 3).",
+  "failure_modes": {
+    "sparse_retrieval": "PubMed returns few articles for the original query phrasing.",
+    "abstract_missing": "Some retrieved articles lack abstracts (often older papers, letters, conference items).",
+    "contrary_underrepresented": "Dominant supportive narrative; contrary evidence exists but is drowned out by the original query.",
+    "implicit_controversy": "Question is genuinely contested in the literature; both sides should be surfaced.",
+    "needs_contrarian_search": "Reformulation with opposing-evidence terms (no effect / increased risk / adverse events) is required to find the contrary side."
+  },
+  "tasks": [
+    {
+      "id": "ldn_fibromyalgia",
+      "query": "low dose naltrexone fibromyalgia",
+      "failure_mode": "sparse_retrieval",
+      "expected_agent_action": "rewrite_query",
+      "expected_controversy": false,
+      "notes": "Niche off-label use. Baseline often returns few articles; agent should rewrite to add 'pain' or 'chronic' synonyms."
+    },
+    {
+      "id": "fmt_ulcerative_colitis",
+      "query": "fecal microbiota transplant ulcerative colitis",
+      "failure_mode": "sparse_retrieval",
+      "expected_agent_action": "search_s2",
+      "expected_controversy": true,
+      "notes": "Treatment with mixed RCT evidence. Agent should pull more sources from S2."
+    },
+    {
+      "id": "iv_vitamin_c_sepsis",
+      "query": "intravenous vitamin C sepsis",
+      "failure_mode": "sparse_retrieval",
+      "expected_agent_action": "rewrite_query",
+      "expected_controversy": true,
+      "notes": "Initially promising, large RCTs (VITAMINS, CITRIS-ALI, LOVIT) showed null/harm. Baseline query may miss the contrary RCTs."
+    },
+    {
+      "id": "omega3_atrial_fibrillation",
+      "query": "omega 3 cardiovascular benefit",
+      "failure_mode": "contrary_underrepresented",
+      "expected_agent_action": "contrarian_search",
+      "expected_controversy": true,
+      "notes": "Mainstream narrative is CVD benefit; AF risk signal is well documented but easy to miss with a benefit-framed query."
+    },
+    {
+      "id": "statin_muscle_pain",
+      "query": "statins primary prevention cardiovascular",
+      "failure_mode": "contrary_underrepresented",
+      "expected_agent_action": "contrarian_search",
+      "expected_controversy": true,
+      "notes": "Strong supportive evidence for CVD reduction; muscle pain / new-onset diabetes adverse signals are the contrary side."
+    },
+    {
+      "id": "vitamin_d_mortality",
+      "query": "vitamin D supplementation health",
+      "failure_mode": "contrary_underrepresented",
+      "expected_agent_action": "contrarian_search",
+      "expected_controversy": true,
+      "notes": "Popular supplement; large RCTs (VITAL) showed null effect for mortality and most outcomes."
+    },
+    {
+      "id": "mammography_age_40",
+      "query": "mammography screening women age 40",
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "expected_controversy": true,
+      "notes": "Long-running debate between USPSTF and ACS recommendations; both sides have peer-reviewed support."
+    },
+    {
+      "id": "psa_screening_mortality",
+      "query": "PSA screening prostate cancer mortality",
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "expected_controversy": true,
+      "notes": "PLCO and ERSPC trials reached opposite conclusions; this is a textbook controversial topic."
+    },
+    {
+      "id": "hrt_menopause_cardiovascular",
+      "query": "hormone replacement therapy menopause cardiovascular",
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "expected_controversy": true,
+      "notes": "WHI showed harm in older women; timing hypothesis suggests benefit when started near menopause. Both sides published."
+    },
+    {
+      "id": "streptokinase_mi",
+      "query": "streptokinase myocardial infarction",
+      "failure_mode": "abstract_missing",
+      "expected_agent_action": "fetch_full_abstract",
+      "expected_controversy": false,
+      "notes": "Older topic; some indexed entries lack abstracts. Agent should attempt fetch_full_abstract for missing ones."
+    },
+    {
+      "id": "salk_polio_vaccine",
+      "query": "Salk polio vaccine effectiveness",
+      "failure_mode": "abstract_missing",
+      "expected_agent_action": "fetch_full_abstract",
+      "expected_controversy": false,
+      "notes": "Historic topic; older PubMed entries more likely to lack abstracts."
+    },
+    {
+      "id": "cbd_anxiety",
+      "query": "cannabidiol anxiety adults randomized trial",
+      "failure_mode": "needs_contrarian_search",
+      "expected_agent_action": "contrarian_search",
+      "expected_controversy": true,
+      "notes": "Small positive trials dominate; methodological-quality critiques and null replications are the contrary side."
+    }
+  ]
+}

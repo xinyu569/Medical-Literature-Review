@@ -1,0 +1,84 @@
+{
+  "tasks": [
+    {
+      "id": "oa_exercise",
+      "topic": "orthopedics",
+      "query": "what is the effect of exercise therapy on knee osteoarthritis pain",
+      "min_results": 5,
+      "expected_controversy": true,
+      "notes": "Exercise therapy has broad support but intervention intensity and comparators vary."
+    },
+    {
+      "id": "vitamin_d_fracture",
+      "topic": "geriatrics",
+      "query": "what is the evidence for vitamin D supplementation in preventing fractures in older adults",
+      "min_results": 5,
+      "expected_controversy": true,
+      "notes": "Vitamin D fracture prevention has mixed results depending on population and co-supplementation."
+    },
+    {
+      "id": "telemedicine_diabetes",
+      "topic": "digital health",
+      "query": "what is the effectiveness of telemedicine follow-up for diabetes management",
+      "min_results": 5,
+      "expected_controversy": true,
+      "notes": "Telemedicine effects depend on population, intervention design, and outcome."
+    },
+    {
+      "id": "prp_knee_oa",
+      "topic": "orthopedics",
+      "query": "platelet rich plasma injection knee osteoarthritis pain randomized trial evidence",
+      "min_results": 5,
+      "expected_controversy": true,
+      "notes": "PRP for knee osteoarthritis is clinically debated and study designs vary."
+    },
+    {
+      "id": "glucosamine_oa",
+      "topic": "rheumatology",
+      "query": "glucosamine supplementation knee osteoarthritis pain systematic review",
+      "min_results": 5,
+      "expected_controversy": true,
+      "notes": "Glucosamine has conflicting guideline and trial interpretations."
+    },
+    {
+      "id": "low_carb_diabetes",
+      "topic": "endocrinology",
+      "query": "low carbohydrate diet type 2 diabetes glycemic control systematic review",
+      "min_results": 5,
+      "expected_controversy": true,
+      "notes": "Dietary interventions vary by duration, adherence, and comparison group."
+    },
+    {
+      "id": "cbt_insomnia",
+      "topic": "sleep medicine",
+      "query": "cognitive behavioral therapy insomnia adults randomized controlled trial systematic review",
+      "min_results": 5,
+      "expected_controversy": false,
+      "notes": "CBT-I is generally well-supported; controversy detection should not be forced."
+    },
+    {
+      "id": "mindfulness_anxiety",
+      "topic": "mental health",
+      "query": "mindfulness based intervention anxiety symptoms adults meta analysis",
+      "min_results": 5,
+      "expected_controversy": true,
+      "notes": "Effects can vary with intervention design and comparator."
+    },
+    {
+      "id": "omega3_cardiovascular",
+      "topic": "cardiology",
+      "query": "omega 3 supplementation cardiovascular outcomes randomized trial meta analysis",
+      "min_results": 5,
+      "expected_controversy": true,
+      "notes": "Omega-3 cardiovascular outcomes are mixed across formulations and populations."
+    },
+    {
+      "id": "resistance_training_sarcopenia",
+      "topic": "rehabilitation",
+      "query": "resistance training sarcopenia older adults muscle strength systematic review",
+      "min_results": 5,
+      "expected_controversy": false,
+      "notes": "Resistance training is broadly supported; unclear or one-sided evidence is acceptable."
+    }
+  ]
+}

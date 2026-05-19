@@ -1,0 +1,50 @@
+{
+  "tasks": [
+    {
+      "id": "omega3_cardiovascular",
+      "query": "omega 3 supplementation cardiovascular outcomes randomized trial meta analysis",
+      "expected_controversy": true,
+      "supportive_pmids": ["31567003", "37121469", "32951855"],
+      "contrary_pmids": ["34612056", "36103100"],
+      "unclear_pmids": [],
+      "notes": "Omega-3 cardiovascular outcomes include both benefit-oriented meta-analyses and atrial-fibrillation/safety concerns."
+    },
+    {
+      "id": "oa_exercise",
+      "query": "what is the effect of exercise therapy on knee osteoarthritis pain",
+      "expected_controversy": true,
+      "supportive_pmids": ["33666347", "35881705"],
+      "contrary_pmids": ["33591346"],
+      "unclear_pmids": [],
+      "notes": "Exercise therapy is broadly supported, but trial-level intensity and comparator differences create mixed direction signals."
+    },
+    {
+      "id": "cbt_insomnia",
+      "query": "cognitive behavioral therapy insomnia adults randomized controlled trial systematic review",
+      "expected_controversy": false,
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "A negative set for controversy detection; the task should not be flagged as controversial without stronger conflicting evidence."
+    },
+    {
+      "id": "low_carb_diabetes",
+      "query": "low carbohydrate diet type 2 diabetes glycemic control systematic review",
+      "expected_controversy": true,
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Known weak case: the rule-based extractor often sees supportive wording but misses conditional or nuanced disagreement."
+    },
+    {
+      "id": "resistance_training_sarcopenia",
+      "query": "resistance training sarcopenia older adults muscle strength systematic review",
+      "expected_controversy": false,
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "A second negative set; resistance training is generally supported and should not be forced into a controversy."
+    }
+  ]
+}
+

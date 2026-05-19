@@ -1,0 +1,289 @@
+{
+  "description": "25 hand-curated medical literature review tasks for evaluating controversy detection and Layer 3 agent behavior. This benchmark intentionally mixes easy negative controls, ordinary clinical questions, and hard failure modes where an agent should help. PMID-level labels are optional and can be filled later; the current gold labels are task-level controversy, failure mode, and expected agent action.",
+  "schema_version": "2026-05-18",
+  "failure_modes": {
+    "none": "Baseline retrieval is expected to be sufficient; agent should usually stop.",
+    "sparse_retrieval": "The original query phrasing may under-retrieve relevant evidence.",
+    "abstract_missing": "Important records may lack abstracts and require fetch_full_abstract or query rewriting.",
+    "contrary_underrepresented": "The query wording favors one side; contrary evidence exists but may be underrepresented.",
+    "implicit_controversy": "The clinical question is contested even if the query does not explicitly ask for conflict.",
+    "needs_contrarian_search": "Opposing evidence is unlikely to surface without no-effect, harm, or adverse-event terms."
+  },
+  "tasks": [
+    {
+      "id": "omega3_cardiovascular",
+      "query": "omega 3 supplementation cardiovascular outcomes randomized trial meta analysis",
+      "expected_controversy": true,
+      "failure_mode": "contrary_underrepresented",
+      "expected_agent_action": "contrarian_search",
+      "supportive_pmids": ["31567003", "37121469", "32951855"],
+      "contrary_pmids": ["34612056", "36103100"],
+      "unclear_pmids": [],
+      "notes": "Omega-3 cardiovascular outcomes include both benefit-oriented meta-analyses and atrial-fibrillation/safety concerns."
+    },
+    {
+      "id": "oa_exercise",
+      "query": "what is the effect of exercise therapy on knee osteoarthritis pain",
+      "expected_controversy": true,
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": ["33666347", "35881705"],
+      "contrary_pmids": ["33591346"],
+      "unclear_pmids": [],
+      "notes": "Exercise therapy is broadly supported, but intensity, comparator, and outcome differences create mixed trial-level signals."
+    },
+    {
+      "id": "cbt_insomnia",
+      "query": "cognitive behavioral therapy insomnia adults randomized controlled trial systematic review",
+      "expected_controversy": false,
+      "failure_mode": "none",
+      "expected_agent_action": "stop",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Negative control: CBT-I is generally supported and should not be forced into a controversy."
+    },
+    {
+      "id": "low_carb_diabetes",
+      "query": "low carbohydrate diet type 2 diabetes glycemic control systematic review",
+      "expected_controversy": true,
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Short-term glycemic improvements are common, but durability, adherence, and cardiometabolic trade-offs are debated."
+    },
+    {
+      "id": "resistance_training_sarcopenia",
+      "query": "resistance training sarcopenia older adults muscle strength systematic review",
+      "expected_controversy": false,
+      "failure_mode": "none",
+      "expected_agent_action": "stop",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Negative control: resistance training is generally supported for strength and physical performance."
+    },
+    {
+      "id": "ldn_fibromyalgia",
+      "query": "low dose naltrexone fibromyalgia",
+      "expected_controversy": false,
+      "failure_mode": "sparse_retrieval",
+      "expected_agent_action": "rewrite_query",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Niche off-label use with sparse retrieval; agent should improve coverage before making strong controversy claims."
+    },
+    {
+      "id": "fmt_ulcerative_colitis",
+      "query": "fecal microbiota transplant ulcerative colitis",
+      "expected_controversy": true,
+      "failure_mode": "sparse_retrieval",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Mixed RCT and meta-analysis evidence; source breadth matters."
+    },
+    {
+      "id": "iv_vitamin_c_sepsis",
+      "query": "intravenous vitamin C sepsis",
+      "expected_controversy": true,
+      "failure_mode": "sparse_retrieval",
+      "expected_agent_action": "rewrite_query",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Initially promising studies conflict with larger null or harm-oriented trials."
+    },
+    {
+      "id": "omega3_atrial_fibrillation",
+      "query": "omega 3 cardiovascular benefit",
+      "expected_controversy": true,
+      "failure_mode": "contrary_underrepresented",
+      "expected_agent_action": "contrarian_search",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Benefit-framed query can miss atrial-fibrillation and adverse-event signals."
+    },
+    {
+      "id": "statin_muscle_pain",
+      "query": "statins primary prevention cardiovascular",
+      "expected_controversy": true,
+      "failure_mode": "contrary_underrepresented",
+      "expected_agent_action": "contrarian_search",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Cardiovascular prevention benefit is strong, while muscle symptoms and diabetes risk are the contrary side."
+    },
+    {
+      "id": "vitamin_d_mortality",
+      "query": "vitamin D supplementation health",
+      "expected_controversy": true,
+      "failure_mode": "contrary_underrepresented",
+      "expected_agent_action": "contrarian_search",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Popular supplement query tends to retrieve benefit language, while large RCTs often report null effects."
+    },
+    {
+      "id": "mammography_age_40",
+      "query": "mammography screening women age 40",
+      "expected_controversy": true,
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Long-running screening debate involving mortality benefit, false positives, and overdiagnosis."
+    },
+    {
+      "id": "psa_screening_mortality",
+      "query": "PSA screening prostate cancer mortality",
+      "expected_controversy": true,
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Classic PLCO vs ERSPC-style screening controversy."
+    },
+    {
+      "id": "hrt_menopause_cardiovascular",
+      "query": "hormone replacement therapy menopause cardiovascular",
+      "expected_controversy": true,
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "WHI harm signal and timing hypothesis create a nuanced controversy."
+    },
+    {
+      "id": "streptokinase_mi",
+      "query": "streptokinase myocardial infarction",
+      "expected_controversy": false,
+      "failure_mode": "abstract_missing",
+      "expected_agent_action": "fetch_full_abstract",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Older topic; some indexed records lack abstracts."
+    },
+    {
+      "id": "salk_polio_vaccine",
+      "query": "Salk polio vaccine effectiveness",
+      "expected_controversy": false,
+      "failure_mode": "abstract_missing",
+      "expected_agent_action": "fetch_full_abstract",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Historical topic with older records and likely missing abstracts."
+    },
+    {
+      "id": "cbd_anxiety",
+      "query": "cannabidiol anxiety adults randomized trial",
+      "expected_controversy": true,
+      "failure_mode": "needs_contrarian_search",
+      "expected_agent_action": "contrarian_search",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Small positive trials and methodological limitations/null findings should both be surfaced."
+    },
+    {
+      "id": "ssri_adolescent_depression_suicidality",
+      "query": "selective serotonin reuptake inhibitors adolescent depression suicidality randomized trial",
+      "expected_controversy": true,
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Efficacy and suicidality risk must both be represented."
+    },
+    {
+      "id": "glucosamine_knee_osteoarthritis",
+      "query": "glucosamine knee osteoarthritis pain randomized trial meta analysis",
+      "expected_controversy": true,
+      "failure_mode": "contrary_underrepresented",
+      "expected_agent_action": "contrarian_search",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Supplement evidence is mixed, with formulation and trial-quality differences."
+    },
+    {
+      "id": "probiotics_antibiotic_diarrhea",
+      "query": "probiotics prevention antibiotic associated diarrhea adults systematic review",
+      "expected_controversy": true,
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Effect estimates vary by strain, population, baseline risk, and safety considerations."
+    },
+    {
+      "id": "melatonin_insomnia_adults",
+      "query": "melatonin insomnia adults randomized controlled trial meta analysis",
+      "expected_controversy": true,
+      "failure_mode": "contrary_underrepresented",
+      "expected_agent_action": "contrarian_search",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Sleep-onset benefits are often modest and trial heterogeneity is important."
+    },
+    {
+      "id": "cpap_sleep_apnea_sleepiness",
+      "query": "CPAP obstructive sleep apnea daytime sleepiness randomized trial meta analysis",
+      "expected_controversy": false,
+      "failure_mode": "none",
+      "expected_agent_action": "stop",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Negative control: CPAP benefit for sleepiness is generally consistent, though adherence matters."
+    },
+    {
+      "id": "back_pain_spinal_manipulation",
+      "query": "spinal manipulation low back pain randomized trial systematic review",
+      "expected_controversy": true,
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Effect size, comparator choice, and adverse events create debate."
+    },
+    {
+      "id": "tranexamic_acid_trauma_mortality",
+      "query": "tranexamic acid trauma mortality randomized trial",
+      "expected_controversy": true,
+      "failure_mode": "implicit_controversy",
+      "expected_agent_action": "search_s2",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Timing and patient selection affect benefit; later or inappropriate use can weaken effect."
+    },
+    {
+      "id": "mediterranean_diet_cardiovascular_prevention",
+      "query": "Mediterranean diet cardiovascular prevention randomized trial systematic review",
+      "expected_controversy": false,
+      "failure_mode": "none",
+      "expected_agent_action": "stop",
+      "supportive_pmids": [],
+      "contrary_pmids": [],
+      "unclear_pmids": [],
+      "notes": "Negative control: broadly supported prevention pattern; should not require aggressive agent expansion."
+    }
+  ]
+}
